@@ -488,7 +488,7 @@ wheels = [
 [[package]]
 name = "python-statement"
 version = "0.1.0"
-source = { git = "https://github.com/dwillis/python-statement.git#20cac85af004f36d80a0a6a011e73d6c03e460e7" }
+source = { git = "https://github.com/dwillis/python-statement.git#18ebadd1cf030aa0c6dd9c31ac8d1b4e275845fc" }
 dependencies = [
     { name = "bs4" },
     { name = "lxml" },
