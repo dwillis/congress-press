@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -488,7 +488,7 @@ wheels = [
 [[package]]
 name = "python-statement"
 version = "0.1.0"
-source = { git = "https://github.com/dwillis/python-statement.git#ad95f398198ba95d83121152f242b6b2c8d517ad" }
+source = { git = "https://github.com/dwillis/python-statement.git#62bd4a93b472d130d417ad785e3c280c6584dbc9" }
 dependencies = [
     { name = "bs4" },
     { name = "lxml" },
