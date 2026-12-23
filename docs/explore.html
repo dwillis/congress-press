@@ -6,6 +6,7 @@
   <title>Explore | Congress Press</title>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="explore.css">
+  <script src="trends.js" defer></script>
   <script src="explore.js" defer></script>
 </head>
 <body>
@@ -21,7 +22,11 @@
   </header>
   <div class="strip">
     <div class="width controls">
-      <label>Calendar years<select id="period"></select></label>
+      <label id="period-label">Calendar years<select id="period"></select></label>
+      <div class="controls" id="range" hidden>
+        <label>From<select id="from"></select></label>
+        <label>Through<select id="to"></select></label>
+      </div>
       <div id="stats" class="controls"></div>
     </div>
   </div>
@@ -30,13 +35,15 @@
       <a id="profile" href="?view=profile">Member profiles</a>
       <a id="similar" href="?view=similar">Similarity scores</a>
       <a id="copies" href="?view=copies">Congressional Copy Machine</a>
+      <a id="trends" href="?view=trends">Phrase trends</a>
     </nav>
     <noscript>Explore requires JavaScript to load and compare the archive.</noscript>
     <p id="status" role="status">Loading the archive…</p>
     <div id="workspace" hidden>
       <div class="controls filters">
-        <label>Find a member<input id="filter" type="search" placeholder="Name, state code or party" autocomplete="off"></label>
-        <label class="grow">Member<select id="member"></select></label>
+        <label id="find-label">Find a member<input id="filter" type="search" placeholder="Name, state code or party" autocomplete="off"></label>
+        <label class="grow" id="member-label">Member<select id="member"></select></label>
+        <h2 id="trend-title" class="grow" hidden>Phrase trends</h2>
         <button type="button" id="share">Copy link</button>
         <span id="feedback" role="status"></span>
       </div>
@@ -44,12 +51,14 @@
     </div>
     <details id="method">
       <summary>How Explore works</summary>
-      <p>Explore rebuilds from member releases with a valid date, URL and Bioguide ID in the daily site build. Each period spans two calendar years. Archive coverage varies by office and is especially sparse before 2013. A blank month means no records here. Labels reflect the latest member information seen in the period, using official website domains to identify chambers when possible.</p>
+      <p>Explore rebuilds from member releases with a valid date, URL and Bioguide ID in the daily site build. Profiles, similarity scores and Copy Machine use two-year periods. Phrase trends lets you choose any range of years. Archive coverage varies by office and is especially sparse before 2013. A blank month means no records here. Labels reflect the latest member information seen in the period, using official website domains to identify chambers when possible.</p>
       <p><strong>Profiles.</strong> English keywords in the title and first 100 words flag subjects. Title patterns flag announcement types. Releases can match multiple categories or none. Percentages use all releases in the profile, including those with titles only. These rules can miss topics and misread context.</p>
       <p><strong>Similarity.</strong> Each category count is divided by the total number of tags of that kind for that member. The score adds the smaller of the two shares in each category. Identical distributions score 100%. Both members need at least 20 releases matching that kind of tag. Small samples can shift quickly. A similar mix says nothing about agreement on policy.</p>
+      <p><strong>Phrase trends.</strong> The daily search index covers dated member releases with Bioguide IDs. We match consecutive words in the title or body, ignoring case and punctuation. A release counts once for each matching phrase, even if it repeats that phrase. Filters use the office’s recorded party and state and the chamber indicated by its website. State refers to the member, regardless of which places the text mentions.</p>
+      <p>The percentage divides matching releases by all indexed releases under the same filters and dates. Member counts use distinct Bioguide IDs per interval. A gap means there were no releases in the sample. The latest interval can be incomplete. The search index can update at a different time from the profiles. Custom phrases are sent to the public Congress Press search service on Hugging Face.</p>
       <p><strong>Copy Machine.</strong> We look for releases of 80–4,000 words within seven days of the first version in a group, inside one period. We sample five-word phrases to find candidates, then compare all distinct five-word phrases, ignoring case and punctuation. The overlap is twice the shared phrase count divided by the sum of both counts. Each version must share at least 60 phrases and score 70% or higher against the first. Two other versions may score lower against each other.</p>
       <p>We show one version per office. Joint releases, quoted letters and boilerplate can all produce matches. This search can miss similar releases. Publication dates and shared wording cannot establish authorship or coordination.</p>
-      <p><a href="https://github.com/dwillis/congress-press/blob/main/scripts/build_explore.py">See the keywords and matching code</a> · <a href="https://github.com/dwillis/congress-press#caveats">Archive caveats</a></p>
+      <p><a href="https://github.com/dwillis/congress-press/blob/main/scripts/build_explore.py">See the keywords and matching code</a> · <a href="https://github.com/dwillis/congress-press/blob/main/docs/trends.sql">Phrase search query</a> · <a href="https://github.com/dwillis/congress-press#caveats">Archive caveats</a></p>
     </details>
   </main>
   <footer>Created by <a href="mailto:dpwillis@umd.edu">Derek Willis</a>. Released under the <a href="https://github.com/dwillis/congress-press/blob/main/LICENSE">MIT License</a>.</footer>

@@ -9,7 +9,7 @@ const total = values => values.reduce((a, b) => a + b, 0);
 const dateLabel = day => new Date(day + "T00:00:00Z").toLocaleDateString("en-US",
   {month: "short", day: "numeric", year: "numeric", timeZone: "UTC"});
 const normalize = text => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-const views = ["profile", "similar", "copies"];
+const views = ["profile", "similar", "copies", "trends"];
 let manifest, profiles, groups, period, view, member, members, params, historyRows;
 let revision = 0;
 const cache = new Map();
@@ -88,11 +88,24 @@ async function render() {
   const periods = Object.keys(manifest.periods).reverse();
   period = periods.includes(params.get("period")) ? params.get("period") : periods[0];
   view = views.includes(params.get("view")) ? params.get("view") : "profile";
+  const trends = view === "trends";
   $("period").value = period;
+  for (const id of ["period-label", "find-label", "member-label"]) $(id).hidden = trends;
+  $("range").hidden = $("trend-title").hidden = !trends;
+  for (const name of views) {
+    $(name).href = name === "trends" ? "?view=trends" : tab(name, "");
+    if (view === name) $(name).setAttribute("aria-current", "page");
+    else $(name).removeAttribute("aria-current");
+  }
   $("feedback").textContent = "";
   $("status").textContent = "Loading…";
   $("workspace").hidden = true;
   try {
+    if (trends) {
+      document.title = "Phrase trends | Congress Press";
+      await showTrends(current);
+      return;
+    }
     const [data, matches, historyData] = await Promise.all([load(period + ".json"),
       view === "copies" ? load(period + "-copies.json") : null,
       view === "profile" ? load("history.json") : null]);
@@ -116,11 +129,7 @@ async function render() {
     $("stats").innerHTML = [[number(stats.total), "Releases"], [number(stats.members), "Members"],
       [number(stats.groups), "Shared groups"], [dateLabel(stats.last), "Latest release"]]
       .map(([value, title]) => `<div class="stat"><b>${value}</b><small>${title}</small></div>`).join("");
-    for (const name of views) {
-      $(name).href = tab(name, name === "copies" ? "" : member);
-      if (view === name) $(name).setAttribute("aria-current", "page");
-      else $(name).removeAttribute("aria-current");
-    }
+    for (const name of ["profile", "similar"]) $(name).href = tab(name, member);
     $("filter").value = "";
     updateChoices();
     $("status").textContent = requested && !members.includes(requested)

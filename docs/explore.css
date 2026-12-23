@@ -129,3 +129,48 @@ footer { text-align: center; border-top: 1px solid var(--line); margin-top: 2rem
   .heading .button { font-size: .85rem; padding-inline: .5rem; }
   td a { overflow-wrap: anywhere; }
 }
+
+/* Phrase trends */
+[hidden] { display: none !important; }
+#range { gap: .6rem; }
+#range label { flex: 1; }
+#trend-title { line-height: 42px; }
+#trend-form { margin-top: 1rem; }
+.examples { margin: .4rem 0; font-size: .9rem; gap: .4rem 1rem; }
+#trend-filters { margin: 1rem 0; }
+#trend-filters label { flex: 1 1 125px; }
+#trend-filters label:last-child { flex-basis: 170px; }
+#trend-message:empty { display: none; }
+#trend-message:not(:empty) { margin: 1rem 0; }
+.trend-legend { margin: .35rem 0 .6rem; }
+.phrase { font-weight: 600; color: var(--series); overflow-wrap: anywhere; }
+.phrase::before { content: ""; display: inline-block; margin-right: .4rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--series); }
+#trend-chart { cursor: crosshair; touch-action: pan-y; }
+#trend-chart svg { display: block; font: 12px -apple-system, BlinkMacSystemFont, sans-serif; fill: var(--muted); }
+#trend-detail { border-top: 1px solid var(--line); padding-top: .65rem; font-variant-numeric: tabular-nums; }
+#trend-detail .controls, .trend-legend { font-size: .92rem; gap: .3rem 1rem; }
+#trend-output .scroll-table { overflow-x: auto; }
+#trend-output table { min-width: 440px; font-variant-numeric: tabular-nums; }
+#trend-output :is(td, th):not(:first-child) { text-align: right; }
+@media (max-width: 700px) {
+  #range { width: 100%; }
+  #trend-filters { gap: .4rem .7rem; }
+  #trend-filters label { flex: 1 1 42%; }
+  #trend-filters label:last-child { flex-basis: 100%; }
+  #trend-form label { flex: 1 1 100%; }
+  #trend-form .primary { width: 100%; }
+  #trend-output h3 { margin: 0; }
+  #trend-title { font-size: 1.15rem; }
+}
+#trend-releases { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+#trend-releases button { overflow-wrap: anywhere; }
+#trend-releases h3 { margin: 0; }
+#trend-releases .row { margin-bottom: .65rem; }
+#trend-releases .controls { gap: .5rem; }
+#trend-detail + .note { margin-top: .6rem; }
+@media (max-width: 700px) {
+  #range:not([hidden]) + #stats { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #range:not([hidden]) + #stats .stat b { font-size: .96rem; }
+  #range label { display: block; }
+  #range select { width: 100%; }
+}

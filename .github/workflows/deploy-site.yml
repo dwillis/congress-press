@@ -55,8 +55,14 @@ jobs:
           PY
 
       - name: Build search index
+        id: search_index
         continue-on-error: true
         run: python scripts/build_search_db.py
+
+      - name: Cache Phrase Trends data
+        if: steps.search_index.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/build_trends.py
 
       - name: Publish search index to Hugging Face
         continue-on-error: true

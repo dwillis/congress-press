@@ -115,7 +115,7 @@ The static page, CSS and JavaScript live in `docs/explore.*`. Generated data
 in `docs/explore-data/` is ignored by Git and included in the Pages artifact.
 The browser loads profiles by two-year period, fetches the group index only
 in Copy Machine and decompresses a month's texts when a comparison is opened.
-The site needs no search server, model files or API keys for Explore.
+Profiles, similarity and Copy Machine run entirely from these files.
 
 - **Member profiles** include dated member records with HTTP(S) URLs and
   Bioguide IDs. Each URL counts once per two-year period. The builder uses
@@ -132,8 +132,23 @@ The site needs no search server, model files or API keys for Explore.
   of at least 0.70 across the full phrase sets. Only texts of 80–4,000 words
   qualify. Groups include one version per office. Shared wording can reflect
   joint releases, common quotations or boilerplate.
+- **Phrase trends** compares up to five comma-separated phrases in titles
+  and bodies. The browser filters counts by party, chamber, state and year
+  range. Monthly, quarterly and yearly views show matching releases, their
+  share of all filtered releases or distinct members. Selecting a point opens
+  matching releases. A missing interval has no coverage in that sample.
 
-Run `python3 -m unittest discover -s tests` to check the builder.
+After building the search index, the daily workflow runs
+`python3 scripts/build_trends.py` to cache totals and seven example phrases
+in `docs/explore-data/trends.json.gz`. This optional step needs an up-to-date
+`press.db` with the member and committee schema. Without the cache, the page
+queries the public [search service](https://huggingface.co/spaces/dpwillis/congress-press-search)
+for totals and examples too. Custom phrases and result lists use that service.
+Both paths use [the same SQL](docs/trends.sql) and SQLite FTS5 phrase matching.
+Search counts can differ from profiles if the two builds are out of sync.
+
+Run `python3 -m unittest discover -s tests` and `node --test tests/trends.test.js`
+to check the builders and browser aggregations.
 
 ### Backfilling historical releases
 
