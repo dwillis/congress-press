@@ -32,6 +32,9 @@ jobs:
       - name: Build dashboard
         run: python scripts/build_dashboard.py
 
+      - name: Build Explore profiles and shared releases
+        run: python scripts/build_explore.py
+
       # --- Search index: build press.db and publish to Hugging Face ---
       - name: Install search-index deps
         run: pip install "sqlite-utils>=3.36" "huggingface_hub>=0.23"

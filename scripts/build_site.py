@@ -462,6 +462,7 @@ def generate_html(years, committee_years, committee_count):
     <h1>Congress <span>Press</span></h1>
     <p>An archive of congressional press releases from {year_range}, with daily updates.</p>
     <div class="header-links">
+      <a href="explore.html">Explore</a>
       <a href="https://huggingface.co/spaces/dpwillis/congress-press-search">Search</a>
       <a href="dashboard.html">Data Dashboard</a>
       <a href="https://github.com/dwillis/congress-press">GitHub Repository</a>

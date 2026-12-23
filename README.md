@@ -97,6 +97,44 @@ uv run python scripts/collect_text.py
 uv run python scripts/collect_text.py --retry-failures  # re-attempt null-text records
 ```
 
+### Explore on GitHub Pages
+
+The daily [Pages workflow](.github/workflows/deploy-site.yml) runs
+[build_explore.py](scripts/build_explore.py) against the monthly member JSONL
+files. It rebuilds all periods so corrections and text backfills also appear.
+The builder uses only the Python standard library. To preview Explore locally,
+run these commands from the repository root and open
+[Explore](http://127.0.0.1:8064/explore.html).
+
+```bash
+python3 scripts/build_explore.py
+python3 -m http.server 8064 --bind 127.0.0.1 --directory docs
+```
+
+The static page, CSS and JavaScript live in `docs/explore.*`. Generated data
+in `docs/explore-data/` is ignored by Git and included in the Pages artifact.
+The browser loads profiles by two-year period, fetches the group index only
+in Copy Machine and decompresses a month's texts when a comparison is opened.
+The site needs no search server, model files or API keys for Explore.
+
+- **Member profiles** include dated member records with HTTP(S) URLs and
+  Bioguide IDs. Each URL counts once per two-year period. The builder uses
+  official domains for chamber labels and fixes known Collins and Kennedy
+  scraper ID collisions in the generated data only. Category rules cover
+  English titles and the opening 100 words. Multiple tags can apply.
+- **Similarity scores** compare category distributions using the sum of
+  the smaller share for each category. A category's share uses all matching
+  tags as the denominator. Each office needs at least 20 tagged releases on
+  the selected axis. The scores describe communications, not voting behavior.
+- **Congressional Copy Machine** samples five-word phrases to find candidates
+  within seven days in the same period. Each match requires at least 60
+  distinct phrases shared with the first version and a Sørensen–Dice score
+  of at least 0.70 across the full phrase sets. Only texts of 80–4,000 words
+  qualify. Groups include one version per office. Shared wording can reflect
+  joint releases, common quotations or boilerplate.
+
+Run `python3 -m unittest discover -s tests` to check the builder.
+
 ### Backfilling historical releases
 
 ```bash

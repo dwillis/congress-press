@@ -26,3 +26,6 @@ press.db-*
 .vscode/
 *.swp
 *.swo
+
+# Generated daily by scripts/build_explore.py
+docs/explore-data/
